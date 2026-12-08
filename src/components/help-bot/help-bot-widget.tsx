@@ -54,7 +54,9 @@ export function HelpBotWidget() {
   const [webGpuAvailable, setWebGpuAvailable] = useState(false);
   const [aiOptIn, setAiOptIn] = useState(false);
   const [aiStatus, setAiStatus] = useState<"idle" | "loading" | "ready" | "fallback">("idle");
-  const webLlmEngineRef = useRef<{ chat: { completions: { create: (opts: unknown) => Promise<{ choices: { message?: { content?: string } }[] }> } } } | null>(null);
+  // Optional WebLLM engine (loaded only when package + WebGPU are available)
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const webLlmEngineRef = useRef<any>(null);
 
   // Fuse.js matcher over FAQ + Pricing
   const fuse = useMemo(() => {
@@ -149,8 +151,11 @@ export function HelpBotWidget() {
     setAiOptIn(true);
     setAiStatus("loading");
     try {
-      // Lazy dynamic import only when WebGPU is present and user explicitly opts in
-      const mod = await import("@mlc-ai/web-llm").catch(() => null);
+      // Optional package: skip bundling if not installed (FAQ matcher remains default)
+      const mod = await import(
+        /* webpackIgnore: true */
+        "@mlc-ai/web-llm"
+      ).catch(() => null);
       if (!mod) {
         setAiStatus("fallback");
         return;
