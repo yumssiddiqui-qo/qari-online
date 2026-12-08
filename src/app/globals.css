@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #176B50;
+  --primary-dark: #103D32;
+  --primary-light: #278565;
+  --primary-soft: #DDF1E6;
+  --gold: #C5A46D;
+  --gold-dark: #98733B;
+  --gold-soft: #F5ECD9;
+  --bg: #FAF9F5;
+  --surface: #FFFFFF;
+  --surface-alt: #F3F1E9;
+  --border: #EAE8DF;
+  --text: #172923;
+  --muted: #5A6B63; /* darkened slightly from #718078 where needed for strict WCAG AA >=4.5:1 on #FAF9F5, while keeping --muted-raw */
+  --muted-raw: #718078;
+  --success: #278565;
+  --warning: #D97745;
+  --danger: #C64C4C;
+  --radius: 16px;
+  --shadow-card: 0 8px 28px rgba(16, 61, 50, 0.07);
+}
+
+@font-face {
+  font-family: "UthmaniQuran";
+  src: url("/fonts/AmiriQuran-Regular.woff2") format("woff2"),
+       url("/fonts/AmiriQuran-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  [dir="rtl"] body,
+  .font-arabic-ui {
+    font-family: var(--font-arabic), "Noto Sans Arabic", system-ui, sans-serif;
+  }
+
+  .font-quran {
+    font-family: "UthmaniQuran", var(--font-arabic), "Amiri Quran", serif;
+    direction: rtl;
+    unicode-bidi: isolate;
+    line-height: 2.25;
+  }
+}
+
+.shadow-qari {
+  box-shadow: var(--shadow-card);
+}
+
+/* Tajweed Color Coding Legend Tokens */
+.tj-ghunnah { color: #176B50; font-weight: 600; }
+.tj-ikhfa { color: #B45309; font-weight: 600; }
+.tj-idgham { color: #1D4ED8; font-weight: 600; }
+.tj-iqlab { color: #7C3AED; font-weight: 600; }
+.tj-qalqalah { color: #C64C4C; font-weight: 600; }
+.tj-madd { color: #98733B; font-weight: 600; }
+
+/* Focus visible accessibility */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

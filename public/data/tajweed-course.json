@@ -1,0 +1,162 @@
+{
+  "version": "2026.12.v1",
+  "lessons": [
+    {
+      "id": "arabic-letters",
+      "order": 1,
+      "title": "Arabic Letters (Al-Huruf al-Hijaiyyah)",
+      "summary": "Recognize heavy (Tafkheem) vs light (Tarqeeq) letters and distinct letter forms.",
+      "arabicExamples": ["ا ب ت ث ج ح خ", "خُصَّ ضَغْطٍ قِظْ"],
+      "keyRule": "Seven letters (خ ص ض غ ط ق ظ) are always heavy; most others are light.",
+      "exercises": [
+        {
+          "id": "ex-letters-mcq",
+          "type": "MCQ",
+          "prompt": "Which letter below is ALWAYS pronounced heavy (Tafkheem)?",
+          "options": ["س (Seen)", "ص (Sad)", "ت (Ta)", "ب (Ba)"],
+          "correctIndex": 1
+        },
+        {
+          "id": "ex-letters-match",
+          "type": "MATCH",
+          "prompt": "Match the Arabic letter with its name",
+          "pairs": [
+            { "left": "ق", "right": "Qaf (Deep throat/soft palate)" },
+            { "left": "ك", "right": "Kaf (Lighter palate)" },
+            { "left": "ح", "right": "Ha (Middle throat)" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "makharij",
+      "order": 2,
+      "title": "Makhārij al-Huruf (Articulation Points)",
+      "summary": "Learn the 5 major regions: Al-Jawf, Al-Halq, Al-Lisan, Al-Shafatan, and Al-Khayshoom.",
+      "arabicExamples": ["ء ه ع ح غ خ", "ف ب م و"],
+      "keyRule": "Accurate Makharij prevents letters like ح/ه or ض/د from merging.",
+      "exercises": [
+        {
+          "id": "ex-makharij-mcq",
+          "type": "MCQ",
+          "prompt": "Where do the throat letters (ء ه ع ح غ خ) originate?",
+          "options": ["Al-Halq (Throat)", "Al-Shafatan (Lips)", "Al-Khayshoom (Nose)", "Al-Jawf (Oral cavity)"],
+          "correctIndex": 0
+        },
+        {
+          "id": "ex-makharij-listen",
+          "type": "LISTEN_CHOOSE",
+          "prompt": "Listen to the Arabic phrase and choose its articulation region",
+          "speechText": "الْحَمْدُ لِلَّهِ",
+          "options": ["Middle Throat for ح (Ha)", "Both lips pressed", "Nasal cavity only"],
+          "correctIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "ghunnah",
+      "order": 3,
+      "title": "Ghunnah (Nasal Resonance)",
+      "summary": "Hold a clear 2-count nasal hum from Al-Khayshoom on نّ and مّ.",
+      "arabicExamples": ["إِنَّ اللَّهَ", "ثُمَّ"],
+      "keyRule": "Noon Mushaddadah (نّ) and Meem Mushaddadah (مّ) always carry a 2-count Ghunnah.",
+      "exercises": [
+        {
+          "id": "ex-ghunnah-mcq",
+          "type": "MCQ",
+          "prompt": "How long should Ghunnah be held on نّ in إِنَّ?",
+          "options": ["0 counts", "2 harakat (counts)", "6 counts"],
+          "correctIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "ikhfa",
+      "order": 4,
+      "title": "Ikhfā Haqiqi (Concealment)",
+      "summary": "Blend Noon Sakinah or Tanween softly into a 2-count Ghunnah before the 15 Ikhfa letters.",
+      "arabicExamples": ["مِن شَرِّ", "الْإِنسَانَ"],
+      "keyRule": "Keep the tongue slightly away from the upper gums while holding the nasal sound.",
+      "exercises": [
+        {
+          "id": "ex-ikhfa-mcq",
+          "type": "MCQ",
+          "prompt": "Which example demonstrates Ikhfā Haqiqi?",
+          "options": ["مِنْ خَوْفٍ", "مِن شَرِّ", "مِن رَّبِّهِمْ"],
+          "correctIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "idgham",
+      "order": 5,
+      "title": "Idghām (Merging Letters)",
+      "summary": "Merge Noon Sakinah or Tanween into ي ر م ل و ن (Yarmaloon).",
+      "arabicExamples": ["وَلَمْ يَكُن لَّهُ", "مَن يَعْمَلْ"],
+      "keyRule": "Idgham WITH Ghunnah occurs on ي ن م و; Idgham WITHOUT Ghunnah occurs on ل and ر.",
+      "exercises": [
+        {
+          "id": "ex-idgham-match",
+          "type": "MATCH",
+          "prompt": "Match the Idgham type to its letters",
+          "pairs": [
+            { "left": "ي ن م و", "right": "Idgham bi Ghunnah (with nasal)" },
+            { "left": "ل ر", "right": "Idgham bila Ghunnah (no nasal)" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iqlab",
+      "order": 6,
+      "title": "Iqlāb (Conversion to Meem)",
+      "summary": "When Noon Sakinah or Tanween is followed by ب (Ba), convert it into a light Meem with Ghunnah.",
+      "arabicExamples": ["سَمِيعٌ بَصِيرٌ", "مِن بَعْدِ"],
+      "keyRule": "Look for the small م symbol above Noon Sakinah as a helpful Mushaf cue.",
+      "exercises": [
+        {
+          "id": "ex-iqlab-listen",
+          "type": "LISTEN_CHOOSE",
+          "prompt": "Listen to سَمِيعٌ بَصِيرٌ and identify the active rule before ب",
+          "speechText": "سَمِيعٌ بَصِيرٌ",
+          "options": ["Iqlab (Noon/Tanween becomes Meem)", "Qalqalah", "Madd Lazim"],
+          "correctIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "qalqalah",
+      "order": 7,
+      "title": "Qalqalah (Echoing Bounce)",
+      "summary": "Apply an echoing release to ق ط ب ج د (Qutb Jadd) when carrying Sukoon or on stop.",
+      "arabicExamples": ["قُلْ هُوَ اللَّهُ أَحَدٌ", "لَمْ يَلِدْ"],
+      "keyRule": "Qalqalah Sughra is mid-word/mid-verse; Qalqalah Kubra occurs when stopping at the end.",
+      "exercises": [
+        {
+          "id": "ex-qalqalah-mcq",
+          "type": "MCQ",
+          "prompt": "Which 5 letters belong to Qalqalah?",
+          "options": ["ق ط ب ج د", "ي ر م ل و ن", "ء ه ع ح غ خ"],
+          "correctIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "madd",
+      "order": 8,
+      "title": "Ahkām al-Madd (Elongation)",
+      "summary": "Distinguish 2-count Madd Tabee'i from 4–5 count Muttasil/Munfasil and 6-count Madd Lazim.",
+      "arabicExamples": ["الرَّحْمَٰنِ الرَّحِيمِ", "وَلَا الضَّالِّينَ"],
+      "keyRule": "Madd Tabee'i is 2 counts; Madd Lazim before a Shaddah is held a full 6 counts.",
+      "exercises": [
+        {
+          "id": "ex-madd-mcq",
+          "type": "MCQ",
+          "prompt": "How many counts is Madd Lazim in وَلَا الضَّالِّينَ?",
+          "options": ["2 counts", "4 counts", "6 counts"],
+          "correctIndex": 2
+        }
+      ]
+    }
+  ]
+}
