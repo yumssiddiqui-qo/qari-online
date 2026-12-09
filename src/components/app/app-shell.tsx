@@ -60,6 +60,7 @@ const ROLE_NAV: Record<string, NavItem[]> = {
     { href: "/app/teacher/kyc", label: "KYC Test", icon: ShieldCheck },
     { href: "/app/learn", label: "Tajweed Ref", icon: BookMarked },
     { href: "/app/notifications", label: "Notifications", icon: Bell },
+    { href: "/app/settings", label: "Settings", icon: Settings },
   ],
   SUPER_ADMIN: [
     { href: "/app/admin", label: "Overview & KPIs", icon: LayoutDashboard },
@@ -69,6 +70,7 @@ const ROLE_NAV: Record<string, NavItem[]> = {
     { href: "/app/admin/finance", label: "Payments & Payouts", icon: Banknote },
     { href: "/app/admin/support", label: "Support, Chats & Disputes", icon: MessageSquare },
     { href: "/app/admin/content", label: "FAQ, Broadcast & Audit", icon: Radio },
+    { href: "/app/settings", label: "Settings", icon: Settings },
   ],
 };
 

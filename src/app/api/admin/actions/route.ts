@@ -262,6 +262,21 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, count: recipients?.length || 0 });
   }
 
+  if (action === "MARK_CONTACT") {
+    const contactId = String(body.contactId || "");
+    await admin
+      .from("contact_messages")
+      .update({ status: String(body.status || "READ") })
+      .eq("id", contactId);
+    await recordAuditLog({
+      actorUserId: auth.user.id,
+      action: "CONTACT_MARKED",
+      targetTable: "contact_messages",
+      targetId: contactId,
+    });
+    return NextResponse.json({ ok: true });
+  }
+
   if (action === "UPSERT_FAQ") {
     const slug = String(body.slug || `faq-${Date.now()}`);
     await admin.from("cms_faq_items").upsert(
